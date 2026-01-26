@@ -1,13 +1,5 @@
 <div class="container">
-  <h2>Car List</h2>
-  <div *ngFor="let car of carList" class="user-card">
-    <h3>{{ car.number }} {{ car.brand }}</h3>
-    <p>YEAR: {{ car.year }}</p>
-    <p>MODEL: {{ car.model }}</p>
-    <p>AWD: {{ car.awd ? 'Yes' : 'No' }}</p> <!-- ternary operator to give user appropriate feedback -->
-    <!-- button to toggle admin status -->
-    <button (click)="toggleAwdStatus(car)" class="toggle-button">
-      Toggle AWD Status
-    </button>
-  </div>
+  <h1>{{title}}</h1>
+  <app-car-list></app-car-list>
+
 </div>

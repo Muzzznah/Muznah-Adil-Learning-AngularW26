@@ -1,0 +1,43 @@
+
+
+.container {
+  background-color: rgb(235, 174, 203);
+  margin: 10px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(255, 255, 255, 0.64);
+
+}
+div{
+  align-items: center;
+}
+
+h2 {
+  text-align: center;
+  color: #6d0101;
+  margin-bottom: 20px;
+}
+
+tr {
+  margin-bottom: 15px;
+  border-color: white;
+  /*box-shadow: 0 2px 4px rgba(0, 0, 0, 0.68);*/
+}
+
+td{
+  font-size: 25px;
+  padding: 15px;
+  width: 200px;
+}
+
+.item:hover{
+  background-color: rgb(170, 111, 137);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+#id{
+  text-align: center;
+}
+
+#fluffy{
+  text-align: center;
+}

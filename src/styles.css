@@ -1,1 +1,12 @@
-/* You can add global styles to this file, and also import other style files */
+body{
+  display: flex;
+  justify-content: center;
+  background-color: rgb(108, 1, 52);
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+div{
+  align-self: center;
+}

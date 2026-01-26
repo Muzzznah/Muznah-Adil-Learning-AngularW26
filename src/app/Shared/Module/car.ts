@@ -1,5 +1,5 @@
 export interface Car {
-  number: number;
+  color: string;
   brand: string;
   year: number;
   model: string;

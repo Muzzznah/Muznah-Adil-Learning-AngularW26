@@ -1,1 +1,8 @@
-<p>car-list-items works!</p>
+<div *ngIf = "car" class="container">
+  <h2>Car Details</h2>
+  <p class="cat-item"><strong>Year: </strong>{{car.year}}</p>
+  <p class="cat-item"><strong>Color: </strong>{{car.color}}</p>
+  <p class="cat-item"><strong>Brand: </strong>{{car.brand}}</p>
+  <p class="cat-item"><strong>Model: </strong>{{car.model}}</p>
+  <p class="cat-item"><strong>AWD: </strong>{{car.awd ? 'Yes' : 'No' }}</p>
+</div>

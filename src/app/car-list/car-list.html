@@ -1,1 +1,17 @@
-<p>car-list works!</p>
+<div>
+  <table class="container">
+    <tbody>
+    <tr *ngFor = "let car of carList" (click)="selectCar(car)" class="item">
+      <td id="id">{{car.year}}</td>
+      <td>{{car.color}}</td>
+      <td>{{car.brand}}</td>
+      <td>{{car.model}}</td>
+      <td id="fluffy">{{car.awd? 'Yes' : 'No'}}</td>
+    </tr>
+    </tbody>
+  </table>
+
+  <app-car-list-items [car]="selectedCar"></app-car-list-items>
+
+</div>
+
