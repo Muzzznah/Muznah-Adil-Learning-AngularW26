@@ -12,13 +12,11 @@ import {CarListItems} from '../car-list-items/car-list-items';
   styleUrl: './car-list.css',
   templateUrl: './car-list.html'
 })
-export class CarList implements OnInit {
-    ngOnInit(): void {
-        throw new Error("Method not implemented.");
-    }
+export class CarList{
 
 
   title= 'CAR Adoption';
+  displayedColumns:string[] = ['Year', 'Brand', 'Color', 'Model', 'AWD'];
 
   //Can declare values either way
   carList: Car[] = //any[] would have worked as well

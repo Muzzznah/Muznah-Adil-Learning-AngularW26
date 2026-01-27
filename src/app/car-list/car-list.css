@@ -1,7 +1,7 @@
 
 
 .container {
-  background-color: rgb(235, 174, 203);
+  background-color: rgb(235, 174, 174);
   margin: 10px;
   border-radius: 8px;
   box-shadow: 0 4px 10px rgba(255, 255, 255, 0.64);
@@ -13,7 +13,7 @@ div{
 
 h2 {
   text-align: center;
-  color: #6d0101;
+  color: #a80303;
   margin-bottom: 20px;
 }
 
@@ -30,7 +30,7 @@ td{
 }
 
 .item:hover{
-  background-color: rgb(170, 111, 137);
+  background-color: rgb(219, 142, 142);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
 }
 
