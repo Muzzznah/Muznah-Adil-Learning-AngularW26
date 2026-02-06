@@ -2,6 +2,7 @@ import {Component, OnInit} from '@angular/core';
 import {Car} from '../Shared/Module/car';
 import {NgForOf} from '@angular/common';
 import {CarListItems} from '../car-list-items/car-list-items';
+import {CarService} from '../Services/car.service';
 
 @Component({
   imports: [
@@ -12,22 +13,25 @@ import {CarListItems} from '../car-list-items/car-list-items';
   styleUrl: './car-list.css',
   templateUrl: './car-list.html'
 })
-export class CarList{
-
-
-  title= 'CAR Adoption';
+export class CarList implements OnInit{
   displayedColumns:string[] = ['Year', 'Brand', 'Color', 'Model', 'AWD'];
+  carList: Car[] = [];
 
-  //Can declare values either way
-  carList: Car[] = //any[] would have worked as well
-    [
-      { color: "black", brand: "Toyota", year: 2018, model: "Camry", awd: false },
-      { color: "red", brand: "Honda", year: 2017, model: "Civic", awd: false },
-      { color: "blue", brand: "Ford", year: 2015, model: "Escape", awd: true },
-      { color: "grey", brand: "BMW", year: 2016, model: "X3", awd: true },
-      { color: "yello", brand: "Tesla", year: 2020, model: "Model 3", awd: true },
-      { color: "orange", brand: "Hyundai", year: 2019, model: "Elantra", awd: false }
-    ]
+  constructor (private carService: CarService){
+    //this constructor is primarily used for dependency injection
+  }
+
+  ngOnInit(){
+    //This lifecycle hook is a good place to fetch and init our data
+    this.carService.getCars().subscribe({
+      next: (data: Car[]) => this.carList = data,
+      error:(err: any) => console.error("Error fetching Cars", err),
+      complete:() => console.log("Car data fetch complete!")
+    })
+
+  }
+
+
 
   selectedCar?: Car;
   selectCar(car: Car) {

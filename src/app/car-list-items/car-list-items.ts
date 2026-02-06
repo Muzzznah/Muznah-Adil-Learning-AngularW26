@@ -7,11 +7,12 @@ import {Car} from '../Shared/Module/car';
   imports: [
     NgIf
   ],
+  standalone: true,
   templateUrl: './car-list-items.html',
   styleUrl: './car-list-items.css',
 })
 
 export class CarListItems {
-  @Input() car?: Car;
+  @Input() car?:Car;
 
 }

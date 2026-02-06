@@ -1,5 +1,14 @@
 <div>
   <table class="container">
+    <thead>
+    <tr>
+      <th>Year</th>
+      <th>Color</th>
+      <th>Brand</th>
+      <th>Model</th>
+      <th>AWD</th>
+    </tr>
+    </thead>
     <tbody>
     <tr *ngFor = "let car of carList" (click)="selectCar(car)" class="item">
       <td id="id">{{car.year}}</td>
@@ -11,7 +20,9 @@
     </tbody>
   </table>
 
-  <app-car-list-items [car]="selectedCar"></app-car-list-items>
+  <app-car-list-items [car]="selectedCar">
+  </app-car-list-items>
 
 </div>
+
 
