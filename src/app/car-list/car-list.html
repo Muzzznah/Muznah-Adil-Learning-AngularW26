@@ -10,7 +10,7 @@
     </tr>
     </thead>
     <tbody>
-    <tr *ngFor = "let car of carList" (click)="selectCar(car)" class="item">
+    <tr *ngFor = "let car of carList" [routerLink]="['/cars',car.year ]">
       <td id="id">{{car.year}}</td>
       <td>{{car.color}}</td>
       <td>{{car.brand}}</td>
@@ -19,9 +19,6 @@
     </tr>
     </tbody>
   </table>
-
-  <app-car-list-items [car]="selectedCar">
-  </app-car-list-items>
 
 </div>
 

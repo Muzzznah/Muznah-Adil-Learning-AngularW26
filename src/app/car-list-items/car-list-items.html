@@ -5,4 +5,7 @@
   <p class="cat-item"><strong>Brand: </strong>{{car.brand}}</p>
   <p class="cat-item"><strong>Model: </strong>{{car.model}}</p>
   <p class="cat-item"><strong>AWD: </strong>{{car.awd ? 'Yes' : 'No' }}</p>
+  <button (click)="goBackward()" [disabled]="currentIndex === 0">Previous</button>
+  <button (click)="goForward()" [disabled]="currentIndex === carList.length - 1">Next</button>
+  <button (click)="goBack()">Back to Car List</button>
 </div>

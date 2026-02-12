@@ -1,0 +1,41 @@
+<!-- modify-student.component.html -->
+<form [formGroup]="carForm" (ngSubmit)="onSubmit()">
+  <!-- ID Field -->
+  <div class="form-group">
+    <label for="year">Year</label>
+    <input type="number" id="year" formControlName="year" />
+  </div>
+
+  <!-- First Name Field -->
+  <div class="form-group">
+    <label for="color">Color</label>
+    <input type="text" id="color" formControlName="color" />
+  </div>
+
+  <!-- Last Name Field -->
+  <div class="form-group">
+    <label for="brand">Brand</label>
+    <input type="text" id="brand" formControlName="brand" />
+  </div>
+
+  <!-- Department Field -->
+  <div class="form-group">
+    <label for="model">Model</label>
+    <input type="text" id="model" formControlName="model" />
+  </div>
+
+  <!-- Is Admin Checkbox -->
+  <div class="form-group">
+    <label for="awd">Is AWD</label>
+    <input type="checkbox" id="awd" formControlName="awd" />
+  </div>
+
+  <!-- Submit Button (Add or Update) -->
+  <button type="submit">Submit</button>
+
+  <!-- Delete Button (Always Displayed Now) -->
+  <button type="button" (click)="onDelete()">Delete</button>
+
+  <!-- Back Button -->
+  <button type="button" (click)="navigateToCarList()">Back to List</button>
+</form>

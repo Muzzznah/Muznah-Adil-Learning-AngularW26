@@ -3,11 +3,13 @@ import {Car} from '../Shared/Module/car';
 import {NgForOf} from '@angular/common';
 import {CarListItems} from '../car-list-items/car-list-items';
 import {CarService} from '../Services/car.service';
+import {RouterLink} from '@angular/router';
 
 @Component({
   imports: [
     NgForOf,
     CarListItems,
+    RouterLink,
   ],
   selector: 'app-car-list',
   styleUrl: './car-list.css',

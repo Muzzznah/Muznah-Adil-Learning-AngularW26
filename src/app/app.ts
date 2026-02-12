@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import {RouterLink, RouterLinkActive, RouterOutlet} from '@angular/router';
 import {Car} from './Shared/Module/car';
 import {NgForOf} from '@angular/common';
 import {CarList} from './car-list/car-list';
@@ -8,7 +8,10 @@ import {CarList} from './car-list/car-list';
   selector: 'app-root',
   imports: [
     NgForOf,
-    CarList
+    CarList,
+    RouterLink,
+    RouterLinkActive,
+    RouterOutlet
   ],
   templateUrl: './app.html',
   styleUrl: './app.css'

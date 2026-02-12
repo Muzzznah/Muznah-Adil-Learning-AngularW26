@@ -29,12 +29,15 @@ export class CarService {
     return of(this.cars);
   }
   //Delete: Remove a user by ID
-  deleteStudent(carYear: number): Observable<Car[]> {
+  deleteCar(carYear: number): Observable<Car[]> {
     this.cars = this.cars.filter(car => car.year !== carYear);
     return of(this.cars);
   }
-  getStudentById(carYear: number): Observable<Car | undefined> {
+  getCarByYear(carYear: number): Observable<Car | undefined> {
     const car = this.cars.find(car => car.year === carYear);
     return of(car);
+  }
+  generateNewYear(): number {
+    return this.cars.length > 0 ? Math.max(...this.cars.map(car => car.year)) + 1 : 1;
   }
 }

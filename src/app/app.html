@@ -1,5 +1,13 @@
-<div class="container">
-  <h1>{{title}}</h1>
-  <app-car-list></app-car-list>
+<div class="nav-bar">
+  <nav>
+    <a routerLink="/cars" routerLinkActive="active">Car List</a>
+    <a routerLink="/modify-car" routerLinkActive="active">Modify Car</a>
+  </nav>
+</div>
 
+<div class="app-container">
+  <h1>{{ title }}</h1>
+
+  <!--router outlet to display routed components -->
+  <router-outlet></router-outlet>
 </div>
