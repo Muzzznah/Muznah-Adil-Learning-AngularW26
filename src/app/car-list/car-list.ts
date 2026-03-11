@@ -8,7 +8,6 @@ import {RouterLink} from '@angular/router';
 @Component({
   imports: [
     NgForOf,
-    CarListItems,
     RouterLink,
   ],
   selector: 'app-car-list',
@@ -18,6 +17,7 @@ import {RouterLink} from '@angular/router';
 export class CarList implements OnInit{
   displayedColumns:string[] = ['Year', 'Brand', 'Color', 'Model', 'AWD'];
   carList: Car[] = [];
+  error: string | null = null;
 
   constructor (private carService: CarService){
     //this constructor is primarily used for dependency injection
@@ -26,10 +26,16 @@ export class CarList implements OnInit{
   ngOnInit(){
     //This lifecycle hook is a good place to fetch and init our data
     this.carService.getCars().subscribe({
-      next: (data: Car[]) => this.carList = data,
-      error:(err: any) => console.error("Error fetching Cars", err),
+      next: (data: Car[]) => {
+        this.carList = data;
+        this.error = null;
+      },
+      error: err => {
+        this.error = "Error fetching Cars";
+        console.error("Error fetching Cars", err);
+      },
       complete:() => console.log("Car data fetch complete!")
-    })
+    });
 
   }
 

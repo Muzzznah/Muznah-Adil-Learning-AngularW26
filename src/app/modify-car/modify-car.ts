@@ -15,6 +15,7 @@ import {Car} from '../Shared/Module/car';
 export class ModifyCar implements OnInit {
   carForm: FormGroup;
   car: Car | undefined;
+  error: string | null = null;
 
 
   constructor(
@@ -33,39 +34,40 @@ export class ModifyCar implements OnInit {
   }
 
   ngOnInit(): void {
-    const year = this.route.snapshot.paramMap.get('year');
+    const year = Number(this.route.snapshot.paramMap.get('year'));
     if (year) {
-      this.carService.getCarByYear(+year).subscribe(car => {
-        if(car) {
-          this.car = car;
-
-          this.carForm.patchValue(car);
+      this.carService.getCarByYear(year).subscribe({
+        next: car => {
+          if (car) {
+            this.carForm.patchValue(car);
+          }
+        },
+        error: err => {
+          this.error = 'Error fetching car';
+          console.error('Error fetching car:', err);
         }
       });
     }
   }
 
   onSubmit(): void {
-    const car: Car = this.carForm.value;
+    if (this.carForm.valid) {
+      const car: Car = this.carForm.value;
 
-    // Check if we're updating an existing student
-    if (car.year) {
-      this.carService.updateCar(car);
-    } else {
-      // For adding a new student, generate a new ID
-      const newYear = this.carService.generateNewYear(); // This method will create a new ID
-      car.year = newYear;
-      this.carService.addCar(car);
+      // Check if we're updating an existing student
+      if (car.year) {
+        this.carService.updateCar(car).subscribe(() => this.router.navigate(['/cars']));
+      } else {
+        car.year = this.carService.generateNewYear();
+        this.carService.addCar(car).subscribe(() => this.router.navigate(['/cars']));
+      }
     }
-
-    this.router.navigate(['/cars']);
   }
 
   onDelete(): void {
-    const year = this.carForm.get('year')?.value;
+    const year = this.carForm.value.year;
     if (year) {
-      this.carService.deleteCar(year);
-      this.router.navigate(['/cars']);
+      this.carService.deleteCar(year).subscribe(()=> this.router.navigate(['/cars']));
     }
   }
 

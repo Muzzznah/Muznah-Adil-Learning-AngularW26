@@ -18,6 +18,7 @@ export class CarListItems {
   car: Car | undefined; //The student to display
   carList: Car[] = [];// to store the list of students
   currentIndex: number = 0;//to track the current index
+  error: string|null = null;
 
   constructor(
     private route: ActivatedRoute,
@@ -26,18 +27,23 @@ export class CarListItems {
   ) {}
 //rewrite onInit to get the list of students and the current student
   ngOnInit(): void {
-    this.carService.getCars().subscribe(cars => {
-      this.carList = cars;
+    this.carService.getCars().subscribe({
+      next: (cars: Car[]) => {
+        this.carList = cars;
+        this.error = null;
 
-      // Subscribe to paramMap changes to actually see the page changing
-      //If we dont do this, the URL will change but the view will not
-      this.route.paramMap.subscribe(params => {
-        const year = Number(params.get('year'));
-        if (year) {
-          this.currentIndex = this.carList.findIndex(car => car.year === year);
-          this.car = this.carList[this.currentIndex];
-        }
-      });
+        this.route.paramMap.subscribe(params => {
+          const year = Number(params.get('year'));
+          if (year) {
+            this.currentIndex = this.carList.findIndex(car => car.year === year);
+            this.car = this.carList[this.currentIndex];
+          }
+        });
+      },
+      error: err => {
+        this.error = 'Error fetching cars';
+        console.error('Error fetching cars:', err);
+      }
     });
   }
 
