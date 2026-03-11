@@ -29,10 +29,9 @@ td{
   width: 200px;
 }
 
-.item:hover{
+tr:hover {
   background-color: rgb(219, 142, 142);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
-}
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);}
 
 #id{
   text-align: center;

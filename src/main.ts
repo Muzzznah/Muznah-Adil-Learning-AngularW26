@@ -7,12 +7,12 @@ import {ModifyCar} from './app/modify-car/modify-car';
 import {PageNotFound} from './app/page-not-found/page-not-found';
 
 const routes: Routes = [
-  {path: '', redirectTo: '/cars', pathMatch: 'full'},
-  {path: 'cars', component: CarList},
-  {path: 'cars/:year', component: CarListItems},
-  {path: 'modify-car', component: ModifyCar},
-  {path: '**', component:PageNotFound}//Wildcard route for a 404 page
-]
+  { path: '', redirectTo: '/cars', pathMatch: 'full' },
+  { path: 'cars', component: CarList },
+  { path: 'cars/:year', component: CarListItems },
+  { path: 'modify-car', component: ModifyCar },
+  { path: '**', component: PageNotFound }
+];
 
 bootstrapApplication(App, {
   providers: [provideRouter(routes)]

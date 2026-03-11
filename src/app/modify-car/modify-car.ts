@@ -24,9 +24,9 @@ export class ModifyCar implements OnInit {
     private router: Router
   ) {
     this.carForm = this.fb.group({
-      year: ['', Validators.required], //ID is required
+      year: ['', [Validators.required, Validators.min(1900)]], //ID is required
       color: ['', Validators.required],//First name is required
-      brand: ['', Validators.required],
+      brand: ['', [Validators.required, Validators.pattern('^[a-zA-Z ]+$')]],
       model: [''],
       awd: [false]
     });
@@ -58,7 +58,7 @@ export class ModifyCar implements OnInit {
       this.carService.addCar(car);
     }
 
-    this.router.navigate(['/students']);
+    this.router.navigate(['/cars']);
   }
 
   onDelete(): void {
