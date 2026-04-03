@@ -1,14 +1,74 @@
-
 .container {
-  justify-self: center;
+  max-width: 600px;
   margin: 0 auto;
-  padding: 50px;
+  padding: 20px;
+  background-color: #f8c4ec;
   border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 h1 {
   font-size: 50px;
   text-align: center;
-  color: #ffffff;
+  color: #204e10;
   margin-bottom: 20px;
+}
+
+.user-card {
+  background-color: #f8c4ec;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 5px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.user-card h3 {
+  margin: 0;
+  color: #1eaf00;
+}
+
+.user-card p {
+  margin: 5px 0;
+  color: #555;
+}
+
+/* Style for the navigation bar */
+.nav-bar {
+  background-color: #ffffff; /* Light grey background */
+  padding: 10px 20px; /* Padding around the navbar */
+  border-bottom: 1px solid #919293; /* Border for separation */
+}
+
+.nav-bar nav {
+  display: flex;
+  justify-content: center; /* Center the links */
+}
+
+.nav-bar a {
+  text-decoration: none; /* Remove underline from links */
+  color: #213916; /* Blue color for links */
+  font-size: 18px; /* Font size for links */
+  margin: 0 15px; /* Space between links */
+}
+
+.nav-bar a.active {
+  font-weight: bold; /* Bold text for active link */
+  color: #1eaf00; /* Darker blue for active link */
+}
+
+/* Style for the main container */
+.app-container {
+  padding: 20px; /* Padding around the main content */
+  max-width: 800px; /* Max width for the content area */
+  margin: 20px auto; /* Center the content */
+  background-color: #f8c4ec; /* White background */
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Light shadow for a lifted effect */
+  border-radius: 8px; /* Rounded corners */
+}
+
+/* Style for the title */
+.app-container h1 {
+  font-size: 24px; /* Font size for the title */
+  color: #213916; /* Dark color for the title text */
+  text-align: center; /* Center the title text */
 }

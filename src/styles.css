@@ -1,12 +1,8 @@
-body{
-  display: flex;
-  justify-content: center;
-  background-color: rgb(108, 1, 52);
-  height: 100vh;
-  margin: 0;
-  padding: 0;
+.app-container {
+  padding: 20px;
+  text-align: center;
 }
 
-div{
-  align-self: center;
+h1 {
+  margin-bottom: 20px;
 }

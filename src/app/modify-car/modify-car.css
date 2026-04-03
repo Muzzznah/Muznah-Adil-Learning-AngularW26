@@ -2,7 +2,7 @@
 
 /* Container for the form */
 form {
-  max-width: 500px;
+  max-width: 600px;
   margin: 0 auto;
   padding: 1rem;
   border: 1px solid #ddd;
@@ -24,7 +24,7 @@ label {
 input[type="text"],
 input[type="number"],
 input[type="checkbox"] {
-  width: 95%;
+  width: 80%;
   padding: 0.5rem;
   border: 1px solid #ccc;
   border-radius: 4px;
@@ -46,21 +46,21 @@ button {
 }
 
 button[type="submit"] {
-  background-color: #4CAF50;
+  background-color: #356000;
   color: white;
 }
 
 button[type="button"] {
-  background-color: #007BFF;
+  background-color: #5c0e46;
   color: white;
 }
 
 button[type="button"]:last-of-type {
-  background-color: #DC3545;
+  background-color: #981873;
 }
 
 /* Optional: Style for invalid form state */
 .invalid-form-message {
-  color: red;
+  color: #a80000;
   font-weight: bold;
 }

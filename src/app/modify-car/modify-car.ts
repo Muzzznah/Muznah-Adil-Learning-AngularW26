@@ -1,21 +1,26 @@
 import {Component, OnInit} from '@angular/core';
-import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
-import {ActivatedRoute, Router} from '@angular/router';
-import {CarService} from '../Services/car.service';
+import {FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators} from "@angular/forms";
+import {ActivatedRoute, Router} from "@angular/router";
 import {Car} from '../Shared/Module/car';
+import {CarService} from '../Services/car.service';
+import {NgIf} from "@angular/common";
 
 @Component({
   selector: 'app-modify-car',
+  standalone: true,
   imports: [
+    FormsModule,
+    NgIf,
     ReactiveFormsModule
   ],
   templateUrl: './modify-car.html',
   styleUrl: './modify-car.css',
 })
+
 export class ModifyCar implements OnInit {
   carForm: FormGroup;
   car: Car | undefined;
-
+  error: string | null = null;
 
   constructor(
     private fb: FormBuilder,
@@ -24,52 +29,52 @@ export class ModifyCar implements OnInit {
     private router: Router
   ) {
     this.carForm = this.fb.group({
-      year: ['', [Validators.required, Validators.min(1900)]], //ID is required
+      year: [carService.generateNewYear()], //ID is required
       color: ['', Validators.required],//First name is required
-      brand: ['', [Validators.required, Validators.pattern('^[a-zA-Z ]+$')]],
+      brand: ['', Validators.required],
       model: [''],
       awd: [false]
     });
   }
 
   ngOnInit(): void {
-    const year = this.route.snapshot.paramMap.get('year');
+    const year = Number(this.route.snapshot.paramMap.get('year'));
     if (year) {
-      this.carService.getCarByYear(+year).subscribe(car => {
-        if(car) {
-          this.car = car;
-
-          this.carForm.patchValue(car);
+      this.carService.getCarByYear(year).subscribe({
+        next: car => {
+          if (car) {
+            this.carForm.patchValue(car);
+          }
+        },
+        error: err => {
+          this.error = 'Error fetching car';
+          console.error('Error fetching car:', err);
         }
       });
     }
   }
 
   onSubmit(): void {
-    const car: Car = this.carForm.value;
-
-    // Check if we're updating an existing student
-    if (car.year) {
-      this.carService.updateCar(car);
-    } else {
-      // For adding a new student, generate a new ID
-      const newYear = this.carService.generateNewYear(); // This method will create a new ID
-      car.year = newYear;
-      this.carService.addCar(car);
+    if (this.carForm.valid) {
+      const car: Car = this.carForm.value;
+      if (car.year) {
+        this.carService.updateCar(car).subscribe(() => this.router.navigate(['/cars']));
+      } else {
+        car.year = this.carService.generateNewYear(); // This method will create a new ID
+        this.carService.addCar(car).subscribe(() => this.router.navigate(['/cars']));
+      }
     }
-
-    this.router.navigate(['/cars']);
   }
 
   onDelete(): void {
-    const year = this.carForm.get('year')?.value;
+    const year = this.carForm.value.year;
     if (year) {
-      this.carService.deleteCar(year);
-      this.router.navigate(['/cars']);
+      this.carService.deleteCar(year).subscribe(() => this.router.navigate(['/cars']));
     }
   }
 
   navigateToCarList(): void {
     this.router.navigate(['/cars']);
   }
+
 }

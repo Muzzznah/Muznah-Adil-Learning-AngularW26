@@ -1,7 +1,8 @@
 export interface Car {
+  year: number;
   color: string;
   brand: string;
-  year: number;
   model: string;
+  budget: number;
   awd?: boolean;
 }

@@ -1,24 +1,29 @@
-<div>
-  <table class="container">
+<!doctypeHTML>
+
+<div class="container">
+  <table>
     <thead>
     <tr>
       <th>Year</th>
-      <th>Color</th>
-      <th>Brand</th>
+      <th>Color-Brand</th>
+
       <th>Model</th>
+      <th>Budget</th>
       <th>AWD</th>
     </tr>
     </thead>
     <tbody>
-    <tr *ngFor = "let car of carList" [routerLink]="['/cars',car.year ]">
+    <tr *ngFor="let car of carList" [routerLink]="['/cars',car.year]">
       <td id="id">{{car.year}}</td>
-      <td>{{car.color}}</td>
-      <td>{{car.brand}}</td>
+      <td>{{ car | brandColor  }}</td> <!-- custom pipe -->
+
       <td>{{car.model}}</td>
-      <td id="fluffy">{{car.awd? 'Yes' : 'No'}}</td>
+      <td>{{car.budget | currency: 'CAD': "symbol-narrow"}}</td><!-- currency pipe -->
+      <td>{{car.awd? 'Yes' : 'No'}}</td>
     </tr>
     </tbody>
   </table>
 
 </div>
 
+<div *ngIf="error" class="error">{{ error }}</div>
