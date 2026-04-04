@@ -6,6 +6,7 @@ import {CarService} from '../Services/car.service';
 import {RouterLink} from "@angular/router";
 import {BrandColorPipe} from '../pipes/brand-color-pipe';
 import {HoverHighlight} from '../directives/hover-highlight';
+import {ShowDetailsOnHoverDirective} from '../directives/show-details-on-hover';
 
 @Component({
   selector: 'app-student-list',
@@ -18,7 +19,8 @@ import {HoverHighlight} from '../directives/hover-highlight';
     CurrencyPipe,
     UpperCasePipe,
     BrandColorPipe,
-    HoverHighlight
+    HoverHighlight,
+    ShowDetailsOnHoverDirective
   ],
   styleUrl: './car-list.css',
   templateUrl: './car-list.html'

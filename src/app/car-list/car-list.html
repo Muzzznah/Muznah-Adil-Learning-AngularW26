@@ -9,7 +9,7 @@
 
       <th>Model</th>
       <th>Budget</th>
-      <th>AWD</th>
+      <th [appShowDetailsOnHover]="'All Wheel Drive'">AWD</th>
     </tr>
     </thead>
     <tbody>
@@ -19,7 +19,7 @@
 
       <td>{{car.model}}</td>
       <td>{{car.budget | currency: 'CAD': "symbol-narrow"}}</td><!-- currency pipe -->
-      <td>{{car.awd? 'Yes' : 'No'}}</td>
+      <td >{{car.awd? 'Yes' : 'No'}}</td>
     </tr>
     </tbody>
   </table>
