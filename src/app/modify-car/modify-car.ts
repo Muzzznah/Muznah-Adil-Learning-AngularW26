@@ -4,14 +4,15 @@ import {ActivatedRoute, Router} from "@angular/router";
 import {Car} from '../Shared/Module/car';
 import {CarService} from '../Services/car.service';
 import {NgIf} from "@angular/common";
-
+import {HighlightOnFocusDirective} from '../directives/highlight-on-focus';
 @Component({
   selector: 'app-modify-car',
   standalone: true,
   imports: [
     FormsModule,
     NgIf,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    HighlightOnFocusDirective,
   ],
   templateUrl: './modify-car.html',
   styleUrl: './modify-car.css',
