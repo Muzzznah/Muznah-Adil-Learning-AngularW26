@@ -12,7 +12,7 @@ import {CarList} from "./app/car-list/car-list";
 const routes: Routes = [
   { path: '', redirectTo: '/cars', pathMatch: 'full' }, //Default route
   { path: 'cars', component: CarList },     //eagerly loaded
-  { path: 'students/:id',
+  { path: 'cars/:year',
     loadComponent: () =>
       import('./app/car-list-items/car-list-items').then(m => m.CarListItems) }, //Lazy Loaded
   { path: 'modify-car',

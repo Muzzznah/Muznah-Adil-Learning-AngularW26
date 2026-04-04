@@ -55,7 +55,6 @@ export class CarListItems implements OnInit{
     this.router.navigate(['/cars']);
   }
 
-//function to move foward through array with overflow protection
   goForward(): void {
     if (this.currentIndex < this.carList.length - 1) {
       this.currentIndex++;
