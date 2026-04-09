@@ -3,13 +3,40 @@ import {Car} from '../Shared/Module/car';
 import {CurrencyPipe, NgIf} from "@angular/common";
 import {ActivatedRoute, Router} from '@angular/router';
 import {CarService} from '../Services/car.service';
+import {MatCard, MatCardContent, MatCardHeader, MatCardModule} from '@angular/material/card';
+import {
+  MatCell,
+  MatCellDef,
+  MatColumnDef,
+  MatHeaderCell,
+  MatHeaderCellDef,
+  MatHeaderRow, MatHeaderRowDef, MatRow, MatRowDef,
+  MatTable
+} from '@angular/material/table';
+import {MatButton} from '@angular/material/button';
+import {MatIconModule} from '@angular/material/icon';
 
 @Component({
   selector: 'app-car-list-items',
-  standalone: true,
   imports: [
     NgIf,
-    CurrencyPipe
+    CurrencyPipe,
+    MatCard,
+    MatCardHeader,
+    MatCardContent,
+    MatTable,
+    MatColumnDef,
+    MatHeaderCell,
+    MatHeaderCellDef,
+    MatCellDef,
+    MatCell,
+    MatHeaderRow,
+    MatHeaderRowDef,
+    MatRowDef,
+    MatRow,
+    MatButton,
+    MatCardModule, //These last two imports did not get imported automatically, I had to type them manually
+    MatIconModule
   ],
   templateUrl: './car-list-items.html',
   styleUrl: './car-list-items.css',
@@ -20,6 +47,7 @@ export class CarListItems implements OnInit{
   carList: Car[] = [];// to store the list of students
   currentIndex: number = 0;//to track the current index
   error: string|null = null;//to store any errors
+  displayedColumns: string[] = ['', 'km'];
 
   constructor(
     private route: ActivatedRoute,

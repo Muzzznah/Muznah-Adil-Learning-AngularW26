@@ -3,16 +3,18 @@ import {RouterLink, RouterLinkActive, RouterOutlet} from '@angular/router';
 import {Car} from './Shared/Module/car';
 import {JsonPipe, NgForOf} from '@angular/common';
 import {CarList} from './car-list/car-list';
+import {MatToolbar} from '@angular/material/toolbar';
+import {MatButton} from '@angular/material/button';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, JsonPipe, CarList, RouterLink, RouterLinkActive],
+  imports: [RouterOutlet, NgForOf, JsonPipe, CarList, RouterLink, RouterLinkActive, MatToolbar, MatButton],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
-  title= 'Car Management';
+  title= 'Car Management System';
   /* OLD from lecture 2
     user1 : User = {id: 1, firstName: "Matt", lastName: "Haug", department: "Programming", isAdmin: false};
     user2 : User = {id: 2, firstName: "Darren", lastName: "Takakki", department: "Web Dev", isAdmin: true};

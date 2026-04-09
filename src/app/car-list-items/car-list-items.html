@@ -1,15 +1,46 @@
 <div *ngIf="car" class="student-detail">
-  <h2>Car Details</h2>
-  <p><strong>Year: </strong>{{car.year}}</p>
-  <p><strong>Color: </strong>{{car.color}}</p>
-  <p><strong>Brand: </strong>{{car.brand}}</p>
-  <p><strong>Model: </strong>{{car.model}}</p>
-  <p><strong>Budget:</strong> {{ car.budget | currency: 'CAD': "symbol-narrow" }}</p>
-  <p><strong>AWD: </strong>{{car.awd ? 'Yes' : 'No' }}</p>
-  <button (click)="goBackward()" [disabled]="currentIndex === 0">Previous</button>
-  <button (click)="goForward()" [disabled]="currentIndex === carList.length - 1">Next</button>
-  <button (click)="goBack()">Back to Car List</button>
+
+  <mat-card class="student-card">
+    <mat-card-header>
+      <mat-card-title>Car Details</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <p><strong>Year: </strong>{{car.year}}</p>
+      <p><strong>Color: </strong>{{car.color}}</p>
+      <p><strong>Brand: </strong>{{car.brand}}</p>
+      <p><strong>Model: </strong>{{car.model}}</p>
+      <p><strong>Budget:</strong> {{ car.budget | currency: 'CAD': "symbol-narrow" }}</p>
+      <p><strong>AWD: </strong>{{car.awd ? 'Yes' : 'No' }}</p>
+
+      <h3>Kilometers</h3>
+      <table mat-table [dataSource]="car.kmList" class="mat-elevation-z8">
+        <ng-container matColumnDef="km">
+          <th mat-header-cell *matHeaderCellDef>Kilometers</th>
+          <td mat-cell *matCellDef="let km">{{ km }}</td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+      </table>
+    </mat-card-content>
+  </mat-card>
+
+  <div class="navigation-buttons">
+    <button mat-raised-button color="primary" (click)="goBackward()" [disabled]="currentIndex === 0">
+      <mat-icon>arrow_back</mat-icon> Previous
+    </button>
+    <button mat-raised-button color="primary" (click)="goForward()" [disabled]="currentIndex === carList.length - 1">
+      Next <mat-icon>arrow_forward</mat-icon>
+    </button>
+    <button mat-raised-button color="accent" (click)="goBack()">
+      Back to Car List
+    </button>
+  </div>
+
 </div>
 
-<div *ngIf="error" class="error">{{ error }}</div>
+<div *ngIf="error" mat-card class="error-card">
+  <mat-card-content>{{ error }}</mat-card-content>
+</div>
 

@@ -4,5 +4,6 @@ export interface Car {
   brand: string;
   model: string;
   budget: number;
+  kmList: number[];
   awd?: boolean;
 }

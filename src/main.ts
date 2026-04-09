@@ -1,11 +1,16 @@
 import { bootstrapApplication } from '@angular/platform-browser';
 import { provideRouter, Routes } from '@angular/router';
 import { App } from './app/app';
+// @ts-ignore
 import {HttpClientInMemoryWebApiModule} from "angular-in-memory-web-api";
 import {InMemoryDataService} from "./app/Services/in-memory-data.service";
 import {provideHttpClient} from "@angular/common/http";
-import {importProvidersFrom} from "@angular/core";
+import {importProvidersFrom, isDevMode} from "@angular/core";
 import {CarList} from "./app/car-list/car-list";
+import {provideAnimationsAsync} from '@angular/platform-browser/animations/async';
+import {MatTableModule} from '@angular/material/table';
+import {MatButtonModule} from '@angular/material/button';
+import {MatIconModule} from '@angular/material/icon';
 
 //main.ts
 //define the routes and specify their child routes
@@ -26,6 +31,14 @@ bootstrapApplication(App, {
   providers: [
     provideHttpClient(), // Ensure that HTTP interceptors are properly configured
     provideRouter(routes),
-    importProvidersFrom(HttpClientInMemoryWebApiModule.forRoot(InMemoryDataService, { delay: 1 })) // Import providers dynamically
+    importProvidersFrom(HttpClientInMemoryWebApiModule.forRoot(InMemoryDataService, { delay: 1 })),
+    provideAnimationsAsync(),// Import providers dynamically
+    MatTableModule,
+    MatButtonModule,
+    MatIconModule, provideServiceWorker('ngsw-worker.js', {
+      enabled: !isDevMode(),
+      registrationStrategy: 'registerWhenStable:30000'
+    }),
   ],
 }).catch((err) => console.error(err));
+
